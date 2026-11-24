@@ -40,7 +40,7 @@ func tick_timers(delta: float) -> void:
 
 # Changes how far the enemy can see on the fly (updates the physical collision shape)[cite: 1]
 func set_detection_radius(radius: float) -> void:
-	body.detection_shape.radius = radius
+	body.detection_shape.shape.radius = radius
 
 # Temporarily overrides the walk_speed loaded from the JSON[cite: 1, 3]
 func override_base_speed(new_speed: float) -> void:

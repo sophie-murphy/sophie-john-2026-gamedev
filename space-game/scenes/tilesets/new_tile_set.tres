@@ -2,6 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://c8c2l7f4tyljb" path="res://assets/tilesets/image1.png" id="1_wbcle"]
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_wbcle"]
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_kjlmd"]
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3263u"]
 texture = ExtResource("1_wbcle")
 0:0/0 = 0
@@ -383,8 +389,11 @@ texture = ExtResource("1_wbcle")
 19:15/0 = 0
 20:15/0 = 0
 21:15/0 = 0
+21:15/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_wbcle")
 22:15/0 = 0
+22:15/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_wbcle")
 23:15/0 = 0
+23:15/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_kjlmd")
 0:16/0 = 0
 1:16/0 = 0
 2:16/0 = 0
@@ -407,8 +416,11 @@ texture = ExtResource("1_wbcle")
 19:16/0 = 0
 20:16/0 = 0
 21:16/0 = 0
+21:16/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_wbcle")
 22:16/0 = 0
+22:16/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_kjlmd")
 23:16/0 = 0
+23:16/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_kjlmd")
 0:17/0 = 0
 1:17/0 = 0
 2:17/0 = 0
@@ -431,10 +443,14 @@ texture = ExtResource("1_wbcle")
 19:17/0 = 0
 20:17/0 = 0
 21:17/0 = 0
+21:17/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_wbcle")
 22:17/0 = 0
+22:17/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_wbcle")
 22:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -3.5971737, 6.4749146, 4.4964695, -0.71943474, 5.215904, -5.935338, 3.5971756, -8, -4.3166084)
 23:17/0 = 0
+23:17/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_kjlmd")
 
 [resource]
+occlusion_layer_0/light_mask = 1
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_3263u")

@@ -10,6 +10,19 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ohvhv"]
 size = Vector2(23, 20)
 
+[sub_resource type="Gradient" id="Gradient_dvny0"]
+offsets = PackedFloat32Array(0, 0.4054054)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xtlta"]
+gradient = SubResource("Gradient_dvny0")
+width = 320
+height = 320
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+metadata/_snap_enabled = true
+metadata/_snap_count = 53
+
 [node name="player" type="CharacterBody2D" unique_id=1564407496 groups=["player"]]
 script = ExtResource("1_3vyb7")
 
@@ -28,3 +41,19 @@ texture = SubResource("PlaceholderTexture2D_rnyeh")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1762436697]
 position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_ohvhv")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1603569664]
+position = Vector2(3.8146973e-06, -1)
+scale = Vector2(1.671875, 1.5625)
+color = Color(1, 0.8413333, 0.72, 1)
+energy = 0.5
+shadow_enabled = true
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_xtlta")
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=1842448957]
+
+[node name="ColorRect" type="ColorRect" parent="Overlay" unique_id=1236321135]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.22352941)

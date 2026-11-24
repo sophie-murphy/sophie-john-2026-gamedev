@@ -11,6 +11,9 @@ b = Vector2(8, 245)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rnyeh"]
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_rnyeh"]
+polygon = PackedVector2Array(273, 219, 266, 245, 403, 244, 302, 217)
+
 [node name="test_world" type="Node2D" unique_id=2010600877]
 
 [node name="map" type="Node2D" parent="." unique_id=1254445718]
@@ -24,14 +27,16 @@ tile_map_data = PackedByteArray("AAATAAQAAAAWABEAAAATAAUAAAAWABEAAAATAAYAAAAWABE
 tile_set = ExtResource("1_amxg5")
 
 [node name="enemy_base" parent="map" unique_id=525906445 instance=ExtResource("3_ynswa")]
-position = Vector2(302, 211)
+position = Vector2(362, 201)
 
 [node name="enemy_base2" parent="map" unique_id=843557206 instance=ExtResource("3_ynswa")]
 position = Vector2(613, 222)
-enemy_id = "basic_guard"
+enemy_id = "goblin_guard"
 
 [node name="player" parent="." unique_id=1564407496 instance=ExtResource("1_kyfjp")]
 position = Vector2(246, 169)
+
+[node name="CanvasModulate2" type="CanvasModulate" parent="player" unique_id=722607827]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1446197208]
 
@@ -44,3 +49,6 @@ position = Vector2(303, 166)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionBase" unique_id=544148020]
 shape = SubResource("CircleShape2D_rnyeh")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1147842592]
+occluder = SubResource("OccluderPolygon2D_rnyeh")

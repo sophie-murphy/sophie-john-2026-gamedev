@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://fqaiqn71vkwa"]
 
 [ext_resource type="Script" uid="uid://wjo178j34f3i" path="res://scripts/basics/entities/enemy_base.gd" id="1_ohvhv"]
+[ext_resource type="Shader" uid="uid://dr6xsmxl0vn2q" path="res://assets/shaders/fog_of_war.gdshader" id="1_ynf8f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ynf8f"]
+shader = ExtResource("1_ynf8f")
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ohvhv"]
 
@@ -14,6 +18,7 @@ radius = 16.0
 script = ExtResource("1_ohvhv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=648350179]
+material = SubResource("ShaderMaterial_ynf8f")
 position = Vector2(0, 9.536743e-07)
 scale = Vector2(31.499998, 30.5)
 texture = SubResource("PlaceholderTexture2D_ohvhv")
