@@ -5,6 +5,8 @@
 [ext_resource type="TileSet" uid="uid://bs7pax2g6dyfn" path="res://scenes/tilesets/basic.tres" id="1_umbte"]
 [ext_resource type="PackedScene" uid="uid://cb2uulqgw6l7" path="res://scenes/basics/common/interactable_base.tscn" id="3_3263u"]
 [ext_resource type="PackedScene" uid="uid://fqaiqn71vkwa" path="res://scenes/basics/entities/enemy_base.tscn" id="3_ynswa"]
+[ext_resource type="PackedScene" uid="uid://opx8ppjbixji" path="res://scenes/basics/common/interactables/push_box.tscn" id="6_xwrkq"]
+[ext_resource type="PackedScene" uid="uid://b3wl6afvhwhqe" path="res://scenes/basics/common/interactables/return_spot.tscn" id="7_nrstc"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_rnyeh"]
 b = Vector2(8, 245)
@@ -36,8 +38,6 @@ enemy_id = "goblin_guard"
 [node name="player" parent="." unique_id=1564407496 instance=ExtResource("1_kyfjp")]
 position = Vector2(246, 169)
 
-[node name="CanvasModulate2" type="CanvasModulate" parent="player" unique_id=722607827]
-
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1446197208]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=822363761]
@@ -52,3 +52,9 @@ shape = SubResource("CircleShape2D_rnyeh")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1147842592]
 occluder = SubResource("OccluderPolygon2D_rnyeh")
+
+[node name="push_box" parent="." unique_id=1271819603 instance=ExtResource("6_xwrkq")]
+position = Vector2(200, 262)
+
+[node name="ReturnSpot" parent="." unique_id=1150596195 instance=ExtResource("7_nrstc")]
+position = Vector2(263, 301)

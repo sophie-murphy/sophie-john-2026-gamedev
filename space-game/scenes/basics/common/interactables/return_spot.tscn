@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b3wl6afvhwhqe"]
+
+[ext_resource type="Script" uid="uid://c3tehosea8tdl" path="res://scripts/basics/common/interactables/return_spot.gd" id="1_34iv0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rnyeh"]
+
+[node name="ReturnSpot" type="Node2D" unique_id=1693465369]
+script = ExtResource("1_34iv0")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1150596195]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1001425081]
+shape = SubResource("RectangleShape2D_rnyeh")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1948716729]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0, 0.84, 0.67199993, 0.5372549)

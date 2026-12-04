@@ -11,13 +11,13 @@
 size = Vector2(23, 20)
 
 [sub_resource type="Gradient" id="Gradient_dvny0"]
-offsets = PackedFloat32Array(0, 0.4054054)
+offsets = PackedFloat32Array(0, 0.53513515)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_xtlta"]
 gradient = SubResource("Gradient_dvny0")
-width = 320
-height = 320
+width = 128
+height = 128
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 metadata/_snap_enabled = true
@@ -50,10 +50,11 @@ energy = 0.5
 shadow_enabled = true
 shadow_filter = 1
 texture = SubResource("GradientTexture2D_xtlta")
+height = 503.0
 
 [node name="Overlay" type="CanvasLayer" parent="." unique_id=1842448957]
 
 [node name="ColorRect" type="ColorRect" parent="Overlay" unique_id=1236321135]
 offset_right = 1152.0
 offset_bottom = 648.0
-color = Color(0, 0, 0, 0.22352941)
+color = Color(0, 0, 0, 0.16078432)
