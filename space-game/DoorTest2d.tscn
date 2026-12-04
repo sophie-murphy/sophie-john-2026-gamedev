@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://creg8yv6w7y5"]
+
+[ext_resource type="Script" uid="uid://dprbk33a7wxfy" path="res://scripts/basics/common/door.gd" id="2_5ei8p"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_qck8b"]
+size = Vector2(10, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qck8b"]
+size = Vector2(21, 30)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qck8b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q65mt"]
+size = Vector2(0.9000015, 2.7999992)
+
+[node name="Door" type="Node2D" unique_id=1038970041]
+script = ExtResource("2_5ei8p")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1728263977]
+position = Vector2(100, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1493757852]
+texture = SubResource("PlaceholderTexture2D_qck8b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1113125506]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_qck8b")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Area2D" unique_id=82021256]
+position = Vector2(0.5, 0)
+scale = Vector2(10, 10)
+physics_material_override = SubResource("PhysicsMaterial_qck8b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D/StaticBody2D" unique_id=82888165]
+position = Vector2(-0.09999943, 0.10000229)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_q65mt")
