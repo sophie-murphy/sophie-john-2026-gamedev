@@ -4,7 +4,11 @@ var strafe_clockwise: bool = true
 
 func _on_setup() -> void:
 	current_state = State.IDLE
+<<<<<<< HEAD
 	set_detection_radius(50)
+=======
+	set_detection_radius(5.0) # Wide vision cone[cite: 3]
+>>>>>>> 5af94d147e0e8e710772224a21833693c4941421
 
 func process_behavior(delta: float) -> void:
 	tick_timers(delta)

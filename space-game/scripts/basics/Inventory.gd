@@ -269,6 +269,15 @@ func use_item(id: String) -> void:
 			remove_item(id, 1)
 			return
 
+func has_item(id: String, quantity: int = 1) -> bool:
+	var total: int = 0
+	for entry in items:
+		if entry["id"] == id:
+			total += int(entry["quantity"])
+			if total >= quantity:
+				return true
+	return false
+
 
 # -----------------------------
 # WEIGHT / SIGNALS
