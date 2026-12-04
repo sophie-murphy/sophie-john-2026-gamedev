@@ -1,5 +1,6 @@
 extends interactable
 
+
 @export_category("Door Settings")
 @export var is_locked: bool = false
 ## Leave empty to match the door's inherited `id` directly, or set a specific key item ID from items.json

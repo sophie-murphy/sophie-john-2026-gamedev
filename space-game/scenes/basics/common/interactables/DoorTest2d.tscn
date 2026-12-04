@@ -10,28 +10,26 @@ size = Vector2(21, 30)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q65mt"]
 size = Vector2(0.9000015, 2.7999992)
 
-[node name="Door" type="Node2D" unique_id=1038970041]
+[node name="Door" type="Area2D" unique_id=1708471645]
 script = ExtResource("1_ih13l")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1728263977]
-
-[node name="ColorRect" type="ColorRect" parent="Area2D" unique_id=2120267868]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2120267868]
 offset_left = -6.0
 offset_top = -14.0
 offset_right = 5.0
 offset_bottom = 12.0
 color = Color(0.5376759, 0.24063471, 0.011169462, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1113125506]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1113125506]
 position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_qck8b")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Area2D" unique_id=82021256]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=82021256]
 position = Vector2(0.5, 0)
 scale = Vector2(10, 10)
 physics_material_override = SubResource("PhysicsMaterial_qck8b")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D/StaticBody2D" unique_id=82888165]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=82888165]
 position = Vector2(-0.09999943, 0.10000229)
 scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_q65mt")
