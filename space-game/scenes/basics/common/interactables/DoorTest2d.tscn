@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://creg8yv6w7y5"]
 
-[ext_resource type="Script" uid="uid://dprbk33a7wxfy" path="res://scripts/basics/common/door.gd" id="2_5ei8p"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_qck8b"]
-size = Vector2(10, 30)
+[ext_resource type="Script" uid="uid://dprbk33a7wxfy" path="res://scripts/basics/common/interactables/door.gd" id="1_ih13l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qck8b"]
 size = Vector2(21, 30)
@@ -14,13 +11,16 @@ size = Vector2(21, 30)
 size = Vector2(0.9000015, 2.7999992)
 
 [node name="Door" type="Node2D" unique_id=1038970041]
-script = ExtResource("2_5ei8p")
+script = ExtResource("1_ih13l")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1728263977]
-position = Vector2(100, 500)
 
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1493757852]
-texture = SubResource("PlaceholderTexture2D_qck8b")
+[node name="ColorRect" type="ColorRect" parent="Area2D" unique_id=2120267868]
+offset_left = -6.0
+offset_top = -14.0
+offset_right = 5.0
+offset_bottom = 12.0
+color = Color(0.5376759, 0.24063471, 0.011169462, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1113125506]
 position = Vector2(0.5, 0)

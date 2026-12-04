@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://fqaiqn71vkwa" path="res://scenes/basics/entities/enemy_base.tscn" id="3_ynswa"]
 [ext_resource type="PackedScene" uid="uid://opx8ppjbixji" path="res://scenes/basics/common/interactables/push_box.tscn" id="6_xwrkq"]
 [ext_resource type="PackedScene" uid="uid://b3wl6afvhwhqe" path="res://scenes/basics/common/interactables/return_spot.tscn" id="7_nrstc"]
+[ext_resource type="PackedScene" uid="uid://creg8yv6w7y5" path="res://scenes/basics/common/interactables/DoorTest2d.tscn" id="8_nrstc"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_rnyeh"]
 b = Vector2(8, 245)
@@ -58,3 +59,6 @@ position = Vector2(200, 262)
 
 [node name="ReturnSpot" parent="." unique_id=1150596195 instance=ExtResource("7_nrstc")]
 position = Vector2(263, 301)
+
+[node name="Door" parent="." unique_id=1038970041 instance=ExtResource("8_nrstc")]
+position = Vector2(43, 497)
