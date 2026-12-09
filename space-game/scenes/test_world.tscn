@@ -62,6 +62,7 @@ position = Vector2(263, 301)
 
 [node name="Door" parent="." unique_id=1038970041 instance=ExtResource("8_nrstc")]
 position = Vector2(50, 500)
-stay_open_once_opened = true
+is_locked = true
 hinge_side = 2
 open_rotation_offset = -90.0
+keep_interact_area_closed = true
