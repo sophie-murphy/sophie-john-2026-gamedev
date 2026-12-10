@@ -1,46 +1,42 @@
 class_name FloorButton
 extends Node2D
 
-signal button_pressed
-signal button_released
+signal activated
+signal deactivated
 
-@onready var area: Area2D = $Area2D
+## Whether the player can press this button.
+@export var player_can_press: bool = true
+## Whether a PushableBox can press this button.
+@export var box_can_press: bool = true
+## Once pressed, the button stays active permanently.
+@export var toggle: bool = false
+
+@onready var area: Area2D = $boxbutton
 
 var press_count: int = 0
-var is_pressed: bool = false
+var is_active: bool = false
 
 func _ready() -> void:
-	area.body_entered.connect(_on_body_entered)
-	area.body_exited.connect(_on_body_exited)
-	area.area_entered.connect(_on_area_entered)
-	area.area_exited.connect(_on_area_exited)
+	area.body_entered.connect(_on_overlap.bind(1))
+	area.body_exited.connect(_on_overlap.bind(-1))
 
-func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		_update_count(1)
+func _on_overlap(body: Node2D, change: int) -> void:
+	var is_player := player_can_press and body.is_in_group("player")
+	var is_box := box_can_press and (body is PushableBox or body.get_parent() is PushableBox)
 
-func _on_body_exited(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		_update_count(-1)
+	if not (is_player or is_box):
+		print("NO :((   no from  : ", body)
+		return
+	else:
+		print("yay!!!! yay from : ", body)
 
-func _on_area_entered(entered_area: Area2D) -> void:
-	if entered_area is PushableBox:
-		_update_count(1)
+	press_count = maxi(0, press_count + change)
+	var should_be_active := press_count > 0
+	if should_be_active == is_active or (toggle and is_active):
+		return
 
-func _on_area_exited(exited_area: Area2D) -> void:
-	if exited_area is PushableBox:
-		_update_count(-1)
-
-func _update_count(change: int) -> void:
-	press_count = max(0, press_count + change)
-	
-	if press_count > 0 and not is_pressed:
-		is_pressed = true
-		button_pressed.emit()
-		_do_x()
-	elif press_count == 0 and is_pressed:
-		is_pressed = false
-		button_released.emit()
-
-func _do_x() -> void:
-	print("Button activated!")
+	is_active = should_be_active
+	if is_active:
+		activated.emit()
+	else:
+		deactivated.emit()

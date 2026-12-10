@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://gq5cy0mq6q48"]
+
+[node name="base" type="Node2D" unique_id=1548886950]
+
+[node name="map" type="Node2D" parent="." unique_id=1631936578]
+
+[node name="tiles" type="Node2D" parent="map" unique_id=1889192140]
+
+[node name="floor" type="Node2D" parent="map/tiles" unique_id=1463669911]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="map/tiles/floor" unique_id=341660319]
+
+[node name="walls" type="Node2D" parent="map/tiles" unique_id=874019740]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="map/tiles/walls" unique_id=83671096]
+
+[node name="objects" type="Node2D" parent="map" unique_id=24260665]
+
+[node name="catagory1" type="Node2D" parent="map/objects" unique_id=377071877]

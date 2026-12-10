@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://dasd1ip55llfd"]
 
 [ext_resource type="Script" uid="uid://slfjtwq8l66x" path="res://scripts/basics/common/interactables/box_button.gd" id="1_2vlgu"]
+[ext_resource type="TileSet" uid="uid://cp4s257h6ixej" path="res://scenes/tilesets/main.tres" id="2_5wnxv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rnyeh"]
+size = Vector2(16, 16)
 
 [node name="BoxButton" type="Node2D" unique_id=51689447]
 script = ExtResource("1_2vlgu")
 
-[node name="boxbutton" type="Area2D" parent="." unique_id=1271819603]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1687361625]
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 31, 0, 0, 0)
+tile_set = ExtResource("2_5wnxv")
 
-[node name="ColorRect" type="ColorRect" parent="boxbutton" unique_id=317030700]
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
-color = Color(0.82807755, 0.55962133, 0, 1)
+[node name="boxbutton" type="Area2D" parent="." unique_id=1271819603]
+position = Vector2(8, 8)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="boxbutton" unique_id=972460478]
 shape = SubResource("RectangleShape2D_rnyeh")

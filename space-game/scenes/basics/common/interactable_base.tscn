@@ -2,5 +2,9 @@
 
 [ext_resource type="Script" uid="uid://t6wfbkvp7p62" path="res://scripts/basics/common/interactable_base.gd" id="1_05hq0"]
 
-[node name="InteractionBase" type="Area2D" unique_id=1737736679]
+[node name="InteractionBase" type="Node2D" unique_id=1292572185]
 script = ExtResource("1_05hq0")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1096119564]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1731234414]

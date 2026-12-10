@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cnk7bufc75m3x" path="res://scripts/basics/dialog.gd" id="1_dkqom"]
 
 [node name="DialogSystem" type="CanvasLayer" unique_id=1993114625]
+visible = false
 script = ExtResource("1_dkqom")
 
 [node name="Panel" type="Panel" parent="." unique_id=204455359]

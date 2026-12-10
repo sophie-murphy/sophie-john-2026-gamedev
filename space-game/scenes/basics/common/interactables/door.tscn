@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://creg8yv6w7y5"]
+
+[ext_resource type="Script" uid="uid://dprbk33a7wxfy" path="res://scripts/basics/common/interactables/door.gd" id="1_ih13l"]
+[ext_resource type="TileSet" uid="uid://cp4s257h6ixej" path="res://scenes/tilesets/main.tres" id="2_qn7wj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qck8b"]
+size = Vector2(8, 18)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qck8b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q65mt"]
+size = Vector2(6, 16)
+
+[node name="Door" type="Node2D" unique_id=769882606]
+script = ExtResource("1_ih13l")
+activation_mode = 1
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1708471645]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1113125506]
+position = Vector2(3, 8)
+shape = SubResource("RectangleShape2D_qck8b")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=82021256]
+physics_material_override = SubResource("PhysicsMaterial_qck8b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=82888165]
+position = Vector2(2.9999998, 7.9999995)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_q65mt")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=531923422]
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 31, 0, 0, 0)
+tile_set = ExtResource("2_qn7wj")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=758685194]
+position = Vector2(3, 0)

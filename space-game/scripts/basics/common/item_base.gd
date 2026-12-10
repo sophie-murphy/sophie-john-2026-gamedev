@@ -3,7 +3,7 @@ extends interactable
 
 const SPRITE_DIRECTORY = "res://assets/items/" 
 
-@onready var item_shape: CollisionShape2D = $ItemShape
+@onready var item_shape: CollisionShape2D = $Hitbox/ItemShape
 @onready var item_sprite: Sprite2D = $ItemSprite
 
 @export var item_id: String
@@ -13,6 +13,7 @@ const SPRITE_DIRECTORY = "res://assets/items/"
 @export var fallback_texture: Texture2D = preload("uid://c0vqy5auxtroc")
 
 func _ready() -> void:
+	super._ready()
 	if item_shape and item_shape.shape:
 		item_shape.shape = item_shape.shape.duplicate()
 
@@ -23,8 +24,8 @@ func when_interacted() -> void:
 		print("Could not pick up ", item_id)
 
 ## Called by the spawner to initialize the item
-func setup(id: String, amount: int) -> void:
-	item_id = id
+func setup(new_id: String, amount: int) -> void:
+	item_id = new_id
 	item_amount = amount
 	
 	_load_and_apply_texture()

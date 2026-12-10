@@ -3,23 +3,24 @@
 [ext_resource type="Script" uid="uid://bi0hxhf027b2w" path="res://scripts/basics/common/interactables/push_box.gd" id="1_std7v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rnyeh"]
-size = Vector2(22, 22)
+size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xhrfg"]
+size = Vector2(14, 14)
 
 [node name="PushBox" type="Node2D" unique_id=51689447]
-
-[node name="push_box" type="Area2D" parent="." unique_id=1271819603]
 script = ExtResource("1_std7v")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="push_box" unique_id=972460478]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1271819603]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=972460478]
 shape = SubResource("RectangleShape2D_rnyeh")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=317030700]
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=667935803]
 

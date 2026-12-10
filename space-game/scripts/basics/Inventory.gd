@@ -17,7 +17,6 @@ const ITEMS = "res://scripts/data/items.json"
 
 
 func _ready() -> void:
-	print_tree_pretty()
 	_load_database(ITEMS)
 
 	weight_changed.connect(_on_weight_changed)

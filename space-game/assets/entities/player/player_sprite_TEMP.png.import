@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8c2l7f4tyljb"
-path="res://.godot/imported/image1.png-7d4700a1bbda5d67d9c366a757900004.ctex"
+uid="uid://dh3xycith0x5i"
+path="res://.godot/imported/player_sprite_TEMP.png-f2645d3a1199813e1fda12fb50c20a63.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/image1.png"
-dest_files=["res://.godot/imported/image1.png-7d4700a1bbda5d67d9c366a757900004.ctex"]
+source_file="res://assets/entities/player/player_sprite_TEMP.png"
+dest_files=["res://.godot/imported/player_sprite_TEMP.png-f2645d3a1199813e1fda12fb50c20a63.ctex"]
 
 [params]
 

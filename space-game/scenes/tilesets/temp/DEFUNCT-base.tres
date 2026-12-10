@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" format=3 uid="uid://dsqi2ivlbcu0k"]
 
-[ext_resource type="Texture2D" uid="uid://c8c2l7f4tyljb" path="res://assets/tilesets/image1.png" id="1_wbcle"]
+[ext_resource type="Texture2D" uid="uid://c8c2l7f4tyljb" path="res://assets/tilesets/temp/image1.png" id="1_wbcle"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_wbcle"]
 polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
