@@ -206,4 +206,4 @@ Lighting
 horizontal_alignment = 1
 
 [node name="player" parent="." unique_id=1564407496 instance=ExtResource("6_q1mj8")]
-position = Vector2(112, -96)
+position = Vector2(-232, 1528)
