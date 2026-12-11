@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dh3xycith0x5i" path="res://assets/entities/player/player_sprite_TEMP.png" id="3_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rnyeh"]
+size = Vector2(13, 13)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ohvhv"]
 size = Vector2(10, 7)
@@ -161,6 +162,8 @@ animations = [{
 z_index = 2
 motion_mode = 1
 script = ExtResource("1_3vyb7")
+walk_speed = 70.0
+sprint_speed = 200.0
 slow_walk_speed = 10.0
 interact_distance = 10.0
 
@@ -188,7 +191,7 @@ height = 503.0
 [node name="ColorRect" type="ColorRect" parent="Overlay" unique_id=1236321135]
 offset_right = 1152.0
 offset_bottom = 648.0
-color = Color(0, 0, 0, 0.5921569)
+color = Color(0, 0, 0, 0.33333334)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1253012446]
 z_index = 2

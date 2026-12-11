@@ -11,8 +11,8 @@ extends CharacterBody2D
 @export_category("Stamina Settings")
 @export var max_stamina: float = 100
 @export var sprint_drain_rate: float = 30
-@export var stamina_regen_rate: float = 10
-@export var stamina_regen_delay: float = 1
+@export var stamina_regen_rate: float = 1000000
+@export var stamina_regen_delay: float = 0
 
 var current_stamina: float
 var time_since_stamina_drain: float = 0.0
