@@ -197,5 +197,5 @@ Lighting
 horizontal_alignment = 1
 
 [node name="player" parent="." unique_id=1564407496 instance=ExtResource("6_q1mj8")]
-position = Vector2(104, -104)
+position = Vector2(-280, 1528)
 sprint_speed = 2000.0
