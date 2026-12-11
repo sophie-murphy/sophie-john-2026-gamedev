@@ -23,6 +23,8 @@ func when_interacted() -> void:
 		return
 
 	player_ref = player
+	box_body.add_collision_exception_with(player_ref)
+	player_ref.add_collision_exception_with(box_body)
 
 	#this locks pushing to whichever axis the player is mostly on relative to the box
 	var diff = global_position - player_ref.global_position
@@ -32,21 +34,26 @@ func when_interacted() -> void:
 	player_ref.last_facing_direction = lock_axis
 
 func untether() -> void:
-	if player_ref and player_ref.tethered_box == self:
-		player_ref.tethered_box = null
+	if is_instance_valid(player_ref):
+		box_body.remove_collision_exception_with(player_ref)
+		player_ref.remove_collision_exception_with(box_body)
+		if player_ref.tethered_box == self:
+			player_ref.tethered_box = null
 	player_ref = null
 	lock_axis = Vector2.ZERO
 
-func try_move(motion: Vector2) -> Vector2:
-	var start_pos = box_body.global_position
-	box_body.move_and_collide(motion)
-	var actual_move = box_body.global_position - start_pos
+func get_max_move_distance(motion: Vector2) -> float:
+	var length := motion.length()
+	if is_zero_approx(length):
+		return 0.0
+	var collision := box_body.move_and_collide(motion, true)
+	if collision == null:
+		return length
+	return clampf(collision.get_travel().dot(motion / length), 0.0, length)
 
-	#the body moves first, then the root snaps to it and the body resets, so the root is always the box's real position
-	global_position = box_body.global_position
+func move_by(motion: Vector2) -> void:
+	global_position += motion
 	box_body.position = Vector2.ZERO
-
-	return actual_move
 
 func return_to_spawn() -> void:
 	untether()

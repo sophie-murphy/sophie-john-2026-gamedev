@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://creg8yv6w7y5"]
 
 [ext_resource type="Script" uid="uid://dprbk33a7wxfy" path="res://scripts/basics/common/interactables/door.gd" id="1_ih13l"]
-[ext_resource type="TileSet" uid="uid://cp4s257h6ixej" path="res://scenes/tilesets/main.tres" id="2_qn7wj"]
+[ext_resource type="Texture2D" uid="uid://bommtlwd72gje" path="res://assets/tilesets/tileset.png" id="2_qn7wj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qck8b"]
 size = Vector2(8, 18)
@@ -11,7 +11,12 @@ size = Vector2(8, 18)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q65mt"]
 size = Vector2(6, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2s4t"]
+atlas = ExtResource("2_qn7wj")
+region = Rect2(64, 496, 6, 16)
+
 [node name="Door" type="Node2D" unique_id=769882606]
+z_index = 3
 script = ExtResource("1_ih13l")
 activation_mode = 1
 
@@ -29,9 +34,8 @@ position = Vector2(2.9999998, 7.9999995)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_q65mt")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=531923422]
-tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 31, 0, 0, 0)
-tile_set = ExtResource("2_qn7wj")
-
 [node name="Pivot" type="Node2D" parent="." unique_id=758685194]
-position = Vector2(3, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=634965477]
+position = Vector2(3, 8)
+texture = SubResource("AtlasTexture_m2s4t")

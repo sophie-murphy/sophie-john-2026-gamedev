@@ -3,7 +3,7 @@ extends CharacterBody2D
 @export_category("Movement Speeds")
 @export var walk_speed: float = 120
 @export var sprint_speed: float = 400
-@export var push_speed: float = 80.0
+@export var slow_walk_speed: float = 80.0
 
 @export_category("Mechanic Settings")
 @export var interact_distance: float = 20
@@ -54,39 +54,10 @@ func _physics_process(delta: float) -> void:
 			handle_interact()
 
 	var input_dir := Input.get_vector("left", "right", "up", "down")
-
-	#while tethered, the player can only move along the box's lock axis and always faces the box
-	if tethered_box:
-		var axis: Vector2 = tethered_box.lock_axis
-		var move_amount := input_dir.dot(axis)
-		var is_pushing := absf(move_amount) >= 0.1
-		last_facing_direction = axis
-		
-		if is_pushing:
-			var desired_motion := axis * signf(move_amount) * push_speed * delta
-			if move_amount > 0:
-				#pushing: only let the box move as far as the player can follow
-				var box_start_position := tethered_box.global_position
-				var box_motion := tethered_box.try_move(desired_motion)
-				var player_start_position := global_position
-				move_and_collide(box_motion)
-				var player_motion := global_position - player_start_position
-				if not player_motion.is_equal_approx(box_motion):
-					tethered_box.global_position = box_start_position + player_motion
-			else:
-				#pulling: the player moves first, then the box follows by however far the player actually went
-				var start_pos := global_position
-				move_and_collide(desired_motion)
-				tethered_box.try_move(global_position - start_pos)
-		
-		_update_animation(is_pushing)
-		return
-
 	var is_moving := input_dir != Vector2.ZERO
-	var is_sprinting := is_moving and Input.is_action_pressed("sprint") and current_stamina > 0.0
-
-	if is_moving:
-		last_facing_direction = input_dir.normalized()
+	var is_slow_walking := Input.is_action_pressed("slow_walk")
+	#sprinting is blocked while slow walking or holding a box
+	var is_sprinting := is_moving and not is_slow_walking and tethered_box == null and Input.is_action_pressed("sprint") and current_stamina > 0.0
 
 	#this drains stamina while sprinting, and only regens once the delay has passed without sprinting
 	if is_sprinting:
@@ -97,13 +68,62 @@ func _physics_process(delta: float) -> void:
 		if time_since_stamina_drain >= stamina_regen_delay:
 			current_stamina = minf(max_stamina, current_stamina + stamina_regen_rate * delta)
 
+	var move_speed := slow_walk_speed if is_slow_walking else (sprint_speed if is_sprinting else walk_speed)
+
+	#while tethered, the player is locked to the box: push/pull along the lock axis, strafe across it
+	if tethered_box:
+		velocity = Vector2.ZERO
+		var axis: Vector2 = tethered_box.lock_axis
+		var push_amount := input_dir.dot(axis)
+		var strafe_amount := input_dir.dot(axis.orthogonal())
+		var is_pushing := absf(push_amount) >= 0.1
+		var is_strafing := absf(strafe_amount) >= 0.1
+		last_facing_direction = axis
+
+		var moved := false
+		if is_strafing and _move_with_box(axis.orthogonal() * strafe_amount * move_speed * delta):
+			moved = true
+		if is_pushing and tethered_box and _move_with_box(axis * push_amount * move_speed * delta):
+			moved = true
+
+		_update_animation(moved)
+		return
+
 	if is_moving:
-		velocity = input_dir * (sprint_speed if is_sprinting else walk_speed)
+		last_facing_direction = input_dir.normalized()
+		velocity = input_dir * move_speed
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, walk_speed * 10 * delta)
 
 	move_and_slide()
 	_update_animation(is_moving)
+
+#tests how far both the player and box can move, then moves both by whichever distance is shorter
+func _move_with_box(motion: Vector2) -> bool:
+	var length := motion.length()
+	if is_zero_approx(length):
+		return false
+
+	var player_dist := _get_max_move_distance(motion)
+	var box_dist := tethered_box.get_max_move_distance(motion)
+	var final_dist := minf(player_dist, box_dist)
+
+	if final_dist <= 0.001:
+		return false
+
+	var final_motion := (motion / length) * final_dist
+	global_position += final_motion
+	tethered_box.move_by(final_motion)
+	return true
+
+func _get_max_move_distance(motion: Vector2) -> float:
+	var length := motion.length()
+	if is_zero_approx(length):
+		return 0.0
+	var collision := move_and_collide(motion, true)
+	if collision == null:
+		return length
+	return clampf(collision.get_travel().dot(motion / length), 0.0, length)
 
 func _update_animation(is_moving: bool) -> void:
 	#this picks the animation from the facing direction, ties (diagonals) go to up/down

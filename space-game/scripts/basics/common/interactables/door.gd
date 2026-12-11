@@ -31,11 +31,12 @@ enum ActivationMode { INTERACT_ONLY, TRIGGERS_ONLY, INTERACT_OR_TRIGGERS, TRIGGE
 @export_range(0.0, 10.0, 0.05, "suffix:s") var move_duration: float = 0.25
 @export var transition_type: Tween.TransitionType = Tween.TRANS_SINE
 @export var ease_type: Tween.EaseType = Tween.EASE_OUT
-@export var sync_tween_to_physics: bool = true
 
 @export_category("Collision & Audio")
 @export var disable_collision_when_open: bool = false
 @export var blocking_collision: CollisionShape2D
+## Physics layers that can block the door (walls are ignored by body type).
+@export_flags_2d_physics var obstruction_mask: int = 0xFFFFFFFF
 @export var audio_player: AudioStreamPlayer2D
 @export var open_sound: AudioStream
 @export var close_sound: AudioStream
@@ -49,8 +50,15 @@ var closed_rotation: float
 
 var _hinge_offset: Vector2 = Vector2.ZERO
 var _progress: float = 0.0
-var _move_tween: Tween
 var _auto_close_token: int = 0
+
+var _blocking_body: PhysicsBody2D
+var _local_shape_xform: Transform2D = Transform2D.IDENTITY
+var _is_moving: bool = false
+var _start_progress: float = 0.0
+var _target_progress: float = 0.0
+var _move_elapsed: float = 0.0
+var _active_duration: float = 0.0
 
 
 func _ready() -> void:
@@ -60,6 +68,10 @@ func _ready() -> void:
 
 	if blocking_collision == null:
 		blocking_collision = _find_blocking_collision()
+
+	if blocking_collision:
+		_blocking_body = blocking_collision.get_parent() as PhysicsBody2D
+		_local_shape_xform = global_transform.affine_inverse() * blocking_collision.global_transform
 
 	var pivot := get_node_or_null("pivot") as Node2D
 	if pivot:
@@ -173,26 +185,100 @@ func _on_triggers_unsatisfied() -> void:
 # ==============================================================================
 
 func _animate_to(target_progress: float, instant: bool) -> void:
-	if _move_tween and _move_tween.is_running():
-		_move_tween.kill()
-	if instant or move_duration <= 0.0:
+	if instant or move_duration <= 0.0 or is_equal_approx(_progress, target_progress):
+		_is_moving = false
 		_apply_progress(target_progress)
 		return
 
-	_move_tween = create_tween().set_trans(transition_type).set_ease(ease_type)
-	if sync_tween_to_physics:
-		_move_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	_move_tween.tween_method(_apply_progress, _progress, target_progress, move_duration)
+	_start_progress = _progress
+	_target_progress = target_progress
+	_move_elapsed = 0.0
+	_active_duration = move_duration * absf(target_progress - _progress)
+	_is_moving = true
+
+
+func _physics_process(delta: float) -> void:
+	if not _is_moving:
+		return
+
+	var next_elapsed := minf(_move_elapsed + delta, _active_duration)
+	var next_progress := _eased_progress(next_elapsed)
+
+	if not _is_blocked_at(next_progress):
+		_move_elapsed = next_elapsed
+		_apply_progress(next_progress)
+		if _move_elapsed >= _active_duration:
+			_is_moving = false
+		return
+
+	# Binary search finds the furthest unblocked spot so the door stops flush without leaving a gap
+	var lo := _move_elapsed
+	var hi := next_elapsed
+	for _i in 4:
+		var mid := (lo + hi) * 0.5
+		if _is_blocked_at(_eased_progress(mid)):
+			hi = mid
+		else:
+			lo = mid
+
+	if lo > _move_elapsed:
+		_move_elapsed = lo
+		_apply_progress(_eased_progress(lo))
+
+
+func _eased_progress(elapsed: float) -> float:
+	if _active_duration <= 0.0 or elapsed >= _active_duration:
+		return _target_progress
+	return Tween.interpolate_value(
+		_start_progress,
+		_target_progress - _start_progress,
+		elapsed,
+		_active_duration,
+		transition_type,
+		ease_type
+	)
+
+
+func _compute_door_pose(t: float) -> Dictionary:
+	var target_rot := closed_rotation + open_rotation_offset * t
+	var slide := (open_position if use_relative_offset else open_position - closed_position) * t
+	var hinge_anchor := closed_position + _hinge_offset.rotated(deg_to_rad(closed_rotation)) + slide
+	return {
+		"rot": target_rot,
+		"pos": hinge_anchor - _hinge_offset.rotated(deg_to_rad(target_rot)),
+	}
 
 
 func _apply_progress(t: float) -> void:
 	_progress = t
-	var target_rot := closed_rotation + open_rotation_offset * t
-	var slide := (open_position if use_relative_offset else open_position - closed_position) * t
-	var hinge_anchor := closed_position + _hinge_offset.rotated(deg_to_rad(closed_rotation)) + slide
+	var pose := _compute_door_pose(t)
+	rotation_degrees = pose["rot"]
+	position = pose["pos"]
 
-	rotation_degrees = target_rot
-	position = hinge_anchor - _hinge_offset.rotated(deg_to_rad(target_rot))
+
+func _is_blocked_at(t: float) -> bool:
+	if blocking_collision == null or blocking_collision.shape == null:
+		return false
+	if disable_collision_when_open and is_open:
+		return false
+
+	var pose := _compute_door_pose(t)
+	var parent_xform := global_transform * transform.affine_inverse()
+	var candidate_door_xform := Transform2D(deg_to_rad(pose["rot"]), scale, skew, pose["pos"])
+
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = blocking_collision.shape
+	query.transform = parent_xform * candidate_door_xform * _local_shape_xform
+	query.collision_mask = obstruction_mask
+	if _blocking_body:
+		query.exclude = [_blocking_body.get_rid()]
+
+	var hits := get_world_2d().direct_space_state.intersect_shape(query)
+	for hit in hits:
+		var collider: Object = hit.get("collider")
+		if collider is CharacterBody2D or collider is RigidBody2D:
+			return true
+	return false
 
 
 # ==============================================================================

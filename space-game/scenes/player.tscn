@@ -7,7 +7,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rnyeh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ohvhv"]
-size = Vector2(10, 10)
+size = Vector2(10, 7)
 
 [sub_resource type="Gradient" id="Gradient_dvny0"]
 offsets = PackedFloat32Array(0, 0.53513515)
@@ -158,7 +158,10 @@ animations = [{
 }]
 
 [node name="player" type="CharacterBody2D" unique_id=1564407496 groups=["player"]]
+z_index = 2
+motion_mode = 1
 script = ExtResource("1_3vyb7")
+slow_walk_speed = 10.0
 interact_distance = 10.0
 
 [node name="DialogSystem" parent="." unique_id=1993114625 instance=ExtResource("2_g2els")]
@@ -169,14 +172,12 @@ interact_distance = 10.0
 shape = SubResource("RectangleShape2D_rnyeh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1762436697]
-position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_ohvhv")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1603569664]
 position = Vector2(3.8146973e-06, -1)
 scale = Vector2(1.671875, 1.5625)
 color = Color(1, 0.8413333, 0.72, 1)
-energy = 0.5
 shadow_enabled = true
 shadow_filter = 1
 texture = SubResource("GradientTexture2D_xtlta")
@@ -187,10 +188,11 @@ height = 503.0
 [node name="ColorRect" type="ColorRect" parent="Overlay" unique_id=1236321135]
 offset_right = 1152.0
 offset_bottom = 648.0
-color = Color(0, 0, 0, 0.16078432)
+color = Color(0, 0, 0, 0.5921569)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1253012446]
-position = Vector2(0, -6)
+z_index = 2
+position = Vector2(1, -12)
 sprite_frames = SubResource("SpriteFrames_qemw0")
 animation = &"right"
 

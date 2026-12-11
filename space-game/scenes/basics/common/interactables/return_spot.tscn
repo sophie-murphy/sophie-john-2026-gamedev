@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://b3wl6afvhwhqe"]
 
 [ext_resource type="Script" uid="uid://c3tehosea8tdl" path="res://scripts/basics/common/interactables/return_spot.gd" id="1_34iv0"]
+[ext_resource type="Texture2D" uid="uid://bommtlwd72gje" path="res://assets/tilesets/tileset.png" id="2_kk127"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rnyeh"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qemw0"]
+atlas = ExtResource("2_kk127")
+region = Rect2(16, 479.562, 16.094738, 16.437988)
 
 [node name="ReturnSpot" type="Node2D" unique_id=1693465369]
 script = ExtResource("1_34iv0")
@@ -12,9 +18,5 @@ script = ExtResource("1_34iv0")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1001425081]
 shape = SubResource("RectangleShape2D_rnyeh")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1948716729]
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
-color = Color(0, 0.84, 0.67199993, 0.5372549)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1809538777]
+texture = SubResource("AtlasTexture_qemw0")

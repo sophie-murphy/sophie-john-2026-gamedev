@@ -1,14 +1,20 @@
 [gd_scene format=3 uid="uid://opx8ppjbixji"]
 
 [ext_resource type="Script" uid="uid://bi0hxhf027b2w" path="res://scripts/basics/common/interactables/push_box.gd" id="1_std7v"]
+[ext_resource type="Texture2D" uid="uid://bommtlwd72gje" path="res://assets/tilesets/tileset.png" id="2_rbqcp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rnyeh"]
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xhrfg"]
-size = Vector2(14, 14)
+size = Vector2(12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ko06s"]
+atlas = ExtResource("2_rbqcp")
+region = Rect2(32, 480, 16.094738, 16.437988)
 
 [node name="PushBox" type="Node2D" unique_id=51689447]
+z_index = 1
 script = ExtResource("1_std7v")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1271819603]
@@ -16,13 +22,10 @@ script = ExtResource("1_std7v")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=972460478]
 shape = SubResource("RectangleShape2D_rnyeh")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=317030700]
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
-
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=667935803]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1357672155]
 shape = SubResource("RectangleShape2D_xhrfg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1081856553]
+texture = SubResource("AtlasTexture_ko06s")
